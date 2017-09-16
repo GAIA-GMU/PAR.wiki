@@ -65,6 +65,7 @@ INSERT INTO action ( act_name, act_appl_cond, act_term_cond, act_prep_spec,
 ```
 
 If all action definitions are kept in the same file, the mysql insert statement will appear as 
+
 ```mysql
 INSERT INTO action ( act_name, act_appl_cond, act_term_cond, act_prep_spec,
 	act_exec_steps, act_obj_num, act_parent_act_id)
