@@ -107,7 +107,7 @@ return 1;
 
 The first line of the doSpeak function retrieves the agent's name performing the command. Also, we have the agent speak by having it print out to the command prompt. Whenever an agent is to perform a Speak action, this function will be called.  
 
-	Now that we have function to perform our action, we need to set up the actionTable to link the PAR action to this function. To do this, we are going to create a new function called setUpActionTable. Within your code, place the following lines:
+Now that we have function to perform our action, we need to set up the actionTable to link the PAR action to this function. To do this, we are going to create a new function called setUpActionTable. Within your code, place the following lines:
 
 ```c++
 void setUpActionTable(){
