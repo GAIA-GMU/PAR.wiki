@@ -74,7 +74,7 @@ Before compiling and running this code, you'll need to add some project settings
 1.databased.lib
 1. agentProcd.lib
 1. lwnetd.lib
-1.mysqlcppconn.lib
+1. mysqlcppconn.lib
 1. python27_d.lib
 1. winmm.lib
 
