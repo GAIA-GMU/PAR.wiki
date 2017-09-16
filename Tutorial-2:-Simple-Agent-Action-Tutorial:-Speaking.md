@@ -95,8 +95,7 @@ The first header is the same that was used in the basic agent tutorial. lwnet.h,
 extern Actionary *actionary;
 extern ActionTable actionTable; //Holds the mapping of actions to performance code
 ```
-
-	Finally, we can add some functionality to the code. In order to connect actions to real performance code, we require a function to execute some meaningful code when the action is being run. To speak, all we need to the agent to do is print something out to the command prompt (it could issue a call to text-to-speech software and be parameterized to say different things). So, we can write the speak function as:
+Finally, we can add some functionality to the code. In order to connect actions to real performance code, we require a function to execute some meaningful code when the action is being run. To speak, all we need to the agent to do is print something out to the command prompt (it could issue a call to text-to-speech software and be parameterized to say different things). So, we can write the speak function as:
 
 ```c++
 int doSpeak(iPAR *ipar){
