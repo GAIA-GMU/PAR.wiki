@@ -1,4 +1,4 @@
-[OGRE]{http://www.ogre3d.org/}is an open source 3D graphics engine.
+[OGRE](http://www.ogre3d.org/) is an open source 3D graphics engine.
 
 In this tutorial, we use OGRE as an example integration of Open PAR with a game or graphics engine. Most engines have similar structures, so our hope is that you can use this as a template for your own system requirements. This tutorial uses OGRE Intermediate Tutorial 1 as a basis. 
 # Project Configuration
