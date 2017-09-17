@@ -2,7 +2,6 @@ In this tutorial, you'll learn how to add new properties to the object database.
 
 For this tutorial, we're going to create a posture property for our agent objects.  Note that any property we create can be used by any object in the database, as there are no database restrictions for this.  Any new property table we create needs an id and name (referred to as id_value and name_value).  The following sql statement creates such a table, known as obj_posture:
 
-% Creates table
 ```mysql
 CREATE TABLE obj_posture (
 	id_value INT NOT NULL,
