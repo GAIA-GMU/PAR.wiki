@@ -99,13 +99,15 @@ int doStand(iPAR *ipar){
 ```
 
 This function simply grabs the agent object, and prints that the agent is getting up.  Also, when the agent has finished this action, the finished flag is set to true, so that action can know it's finished. Next, we need to define a walking action.  Assuming you already have a method to move agents towards objects, the walking function can simply be:
+
 ```c++
 int doWalk(iPAR *ipar){
 	MetaObject *subject=ipar->getAgent();
 	MetaObject *obj1=ipar->getObject(0);
 	WALKING_FUNCTION(subject,obj1);
 	return 1;
-}```
+}
+```
 
 Where WALKING_FUNCTION is your already defined function to have the agent move to the object.  After adding these functions to the action table, like we did in the basic action tutorial, you can use these actions exactly like the speaking action in the basic tutorial.
 
