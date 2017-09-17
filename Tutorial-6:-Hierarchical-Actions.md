@@ -1,6 +1,6 @@
-This tutorial introduces the user to authoring actions that contain pre-requisites, as well as post conditions. It is assumed the user has experience creating basic actions (see the basic action tutorial). For this tutorial, we will be creating a walk action, where an agent in an unknown pose and a known position must traverse to an object with a known position.
+This tutorial introduces the user to authoring actions that contain pre-requisites, as well as post conditions. Later on, it describes complex execution step actions, showing how hierarchical actions can be created. It is assumed the user has experience creating basic actions (see the basic action tutorial). For this tutorial, we will be creating a walk action, where an agent in an unknown pose and a known position must traverse to an object with a known position.
 
-# Creating the Actions
+# Complex Primitive Actions
 
 In the basic tutorial, we created four python scripts (applicability, pre-conditions, execution, and termination) to represent our action. Let's start by creating four scripts for walk.  For this tutorial, the scripts names will be:
 
@@ -112,3 +112,42 @@ int doWalk(iPAR *ipar){
 Where WALKING_FUNCTION is your already defined function to have the agent move to the object.  After adding these functions to the action table, like we did in the basic action tutorial, you can use these actions exactly like the speaking action in the basic tutorial.
 
 
+Up until now, the action tutorials have focused on creating behaviors that employ one action within their execution step.  However, PARÕs system can multiple, or complex, actions.  This means that we can chain together action sequences within a given behavior.  LetÕs examine this by creating a carry behavior.  This behavior, like the other tutorial behaviors, is included with the OpenPAR system.
+
+# Hierarchical Actions
+
+To demonstrate complex behaviors, let's create a carry action.  This action's purpose is to pick up an object and move that object to another location.  We already have two behaviors that we can chain together (PickUp and Walk). To create a complex action, we simply need to chain these actions together in the execution phase.  To do this, create (or examine) a CarryExec.py, and input the following code:
+
+```python
+def execution_steps(self, agent, obj1,obj2):
+	actions = {'COMPLEX':(SEQUENCE,
+                                ("PickUp",{'agents':agent,'objects':obj1}),
+                                ("Walk",{'agents':agent,'objects':obj2}))};
+	return actions
+```
+
+Up until now we've been creating Primitive actions, which only contain one action. Complex actions require a bit more information.  First, we must say how the actions should execute. SEQUENCE, explains to the system that the first action should finish before the next one begins.  Complex actions can also be in parallel, so that both actions execute simultaneously. There are actually three types of parallel actions, and each of them will be examined later. After the type of action is defined, a tuple of each sub-action is sent.  This tuple can be arbitrarily long, as PAR will parse each action as its own network.  
+
+With complex actions, the conditions for all actions in the set must be met.  This means that pre, applicability, and culmination conditions must be met for the action to succeed.  This is a blessing, as our applicability and pre-conditions can simply be:
+
+```python
+def applicability_condition(self, agent, obj1,obj2):
+	return INCOMPLETE
+
+def preparatory_spec(self, agent, obj1,obj2):
+	return SUCCESS  
+```
+
+and the culmination condition is simply:
+
+```python
+def culmination_condition(self, agent, obj1,obj2):
+	if finishedAction(self.id):
+		return SUCCESS
+	else:
+		return INCOMPLETE 
+```
+
+Remember to add this action (and any sub-actions) to the database.  Luckily, all of these actions have been added for you.
+
+Inside the code, complex actions work just like primitive actions.  They are created and managed like any other iPAR.  These actions can be added to the action table as well, and the core-execution of a complex action occurs after all the sub-actions are completed. 
