@@ -1,11 +1,11 @@
 #Before Beginning
-This tutorial shows how to add PAR to the unreal game engine (4.9 at the time of this writing). This tutorial assumes you are familiar with the Unreal Development environment, and understand terms used in the environment such as _blueprints_. To get started with the unreal development environment, please refer to [https://wiki.unrealengine.com/Main_Page](the wiki page). Assets used in this tutorial come from "_Animation Starter Pack_"
+This tutorial shows how to add PAR to the unreal game engine (4.9 at the time of this writing). This tutorial assumes you are familiar with the Unreal Development environment, and understand terms used in the environment such as _blueprints_. To get started with the unreal development environment, please refer to [the wiki page](https://wiki.unrealengine.com/Main_Page). Assets used in this tutorial come from "_Animation Starter Pack_"
 
 #Setting up the Environment
 To start this tutorial, create a blank project. This will display a floor and player control, and can be used to create the necessary classes and blueprints. Then, import the _Animation Starter Pack_ into the project. After that, create a new c++ class (see below) which will allow PAR access to the underlying code.
 
 #Creating the Agent Blueprint
-There are two necessary c++ class templates to get a basic PAR agent working in the environment, a game mode class and a character class. When creating a new c++ project, the unreal engine also creates several other important files. First, we will work on adding PAR (a third party library) into Unreal. This is done in a method mirroring the tutorial on adding third party libraries, found [https://wiki.unrealengine.com/Linking_Static_Libraries_Using_The_Build_System](here). In Tutorial9.build.cs, add the following public function to the overall class, which essentially sets up the library paths:
+There are two necessary c++ class templates to get a basic PAR agent working in the environment, a game mode class and a character class. When creating a new c++ project, the unreal engine also creates several other important files. First, we will work on adding PAR (a third party library) into Unreal. This is done in a method mirroring the tutorial on adding third party libraries, found [here](https://wiki.unrealengine.com/Linking_Static_Libraries_Using_The_Build_System). In Tutorial9.build.cs, add the following public function to the overall class, which essentially sets up the library paths:
 
 ```c++
     public bool LoadPAR(TargetInfo Target)
@@ -70,7 +70,7 @@ TArray<UAnimMontage*> all_montages; /*! <This array holds all of the used montag
 ```
  
 \subsection{Game Mode Class}
-The game mode class primarily controls the roles of a game, and a primer can be found [https://docs.unrealengine.com/latest/INT/Gameplay/Framework/GameMode/index.html](here). We add PAR code to two primary functions, _PreInitializeComponents_ and _Tick_, as well as adding in three global variables, seen below.
+The game mode class primarily controls the roles of a game, and a primer can be found [here](https://docs.unrealengine.com/latest/INT/Gameplay/Framework/GameMode/index.html). We add PAR code to two primary functions, _PreInitializeComponents_ and _Tick_, as well as adding in three global variables, seen below.
 
 ```c++
 extern parTime *partime;
@@ -165,7 +165,7 @@ Next, we need to fill in the Tick Function. This runs on every frame, and is sim
 	}
 ```
 
-Finally, we fill out addAction to have our character play Animation Montages. A primer on Animation Montages can be found [https://docs.unrealengine.com/latest/INT/Engine/Animation/AnimMontage/index.html](here). Add the following code to the class:
+Finally, we fill out addAction to have our character play Animation Montages. A primer on Animation Montages can be found [here](https://docs.unrealengine.com/latest/INT/Engine/Animation/AnimMontage/index.html). Add the following code to the class:
 
 ```c++
 //!This function starts playing an animation montage on our character, and is useful for displaying animation
