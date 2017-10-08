@@ -68,18 +68,19 @@ If all action definitions are kept in the same file, the mysql insert statement 
 
 ```mysql
 INSERT INTO action ( act_name, act_appl_cond, act_term_cond, act_prep_spec,
-	act_exec_steps, act_obj_num, act_parent_act_id)
+	act_exec_steps, act_obj_num)
 	values (
 		'Speak',
 		'Speak.py',
 		'Speak.py',
 		'Speak.py',
 		'Speak.py',
-		-1,
-		8);
+		-1);
+
+INSERT INTO action_parent ((SELECT act_id from action where act_name = 'Speak'),8); /*8 is indicate*/
 ```
 
-This line adds our action to the action table in the database. act_name is the name of our action.  The next four values (act_appl_cond, act_term_cond, act_prep_spec, act_exec_steps) point to the location of our python scripts.  You may need to change the path to correctly point to the scripts. act_obj_num tells the library that we expect one object to interact with this action. Lastly, act_parent_act_id tells the library that this action is a child of another action (in this case, the action is an arm action). Note that, depending on your setup and the action you are creating, the action may not have a parent value (in which case, the value would be -999).
+This line adds our action to the action table in the database. act_name is the name of our action.  The next four values (act_appl_cond, act_term_cond, act_prep_spec, act_exec_steps) point to the location of our python scripts.  You may need to change the path to correctly point to the scripts. act_obj_num tells the library that we expect one object to interact with this action. Lastly, we connect the action to the parent action using the action_parent table. The action parent table tells the library that this action is a child of another action (in this case, the action is an arm action).
 
 Now that we have an action in the database, we need to connect this action to some real performance code. While this step is not absolutely necessary to test the iPAR system, it does not make sense to run actions within the system that do nothing. For this section, we're going to add a program file called helperFunctions.h.  Within this code, add the following functions as headers:
 
