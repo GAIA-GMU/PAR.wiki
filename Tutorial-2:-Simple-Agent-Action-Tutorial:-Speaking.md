@@ -53,29 +53,26 @@ Now that we have python scripts that explain the logic of the speaking action, w
 
 ```mysql
 INSERT INTO action ( act_name, act_appl_cond, act_term_cond, act_prep_spec,
-	act_exec_steps, act_obj_num, act_parent_act_id)
+	act_exec_steps)
 	values (
 		'Speak',
 		'SpeakApp.py',
 		'SpeakCul.py',
 		'SpeakPre.py',
-		'SpeakExec.py',
-		-1,
-		8);
+		'SpeakExec.py');
 ```
 
 If all action definitions are kept in the same file, the mysql insert statement will appear as 
 
 ```mysql
 INSERT INTO action ( act_name, act_appl_cond, act_term_cond, act_prep_spec,
-	act_exec_steps, act_obj_num)
+	act_exec_steps)
 	values (
 		'Speak',
 		'Speak.py',
 		'Speak.py',
 		'Speak.py',
-		'Speak.py',
-		-1);
+		'Speak.py');
 
 INSERT INTO action_parent ((SELECT act_id from action where act_name = 'Speak'),8); /*8 is indicate*/
 ```
