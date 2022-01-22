@@ -43,8 +43,8 @@ int main(void){
 	partime->setTimeRate(1);			// how fast should time change
 
 	// Creates an actionary
-	actionary = new Actionary("");
-	actionary->init();
+	actionary = new Actionary();
+	actionary->init("");
 
 	//creates a new agent process
 	agent = new AgentProc("Agent_0");
@@ -56,7 +56,7 @@ int main(void){
 }
 ```
 
-First, we create and set the partime variable to 8:30 am, and have it run at a constant rate of one per time step. Next, we create an Actionary. This is a two-step process. First, we create a new Actionary variable, providing it the location to the sqlite par database. Next, we initialize the world based on that database. Finally, an agent is created with the name Agent_0. This agent is given the base capability 'ROOT'. It is important to give agents capabilities; otherwise the system won't know what the agent can and cannot do. By giving the highest level capability to the agent, it can perform all actions that are children of 'ROOT' (see the action tree diagram in the general documentation).
+First, we create and set the partime variable to 8:30 am, and have it run at a constant rate of one per time step. Next, we create an Actionary. This is a two-step process. First, we create a new Actionary variable. Next, we initialize the world based on that database, providing it the location to the sqlite par database. Finally, an agent is created with the name Agent_0. This agent is given the base capability 'ROOT'. It is important to give agents capabilities; otherwise the system won't know what the agent can and cannot do. By giving the highest level capability to the agent, it can perform all actions that are children of 'ROOT' (see the action tree diagram in the general documentation).
 
 Before compiling and running this code, you'll need to add some project settings:
 
