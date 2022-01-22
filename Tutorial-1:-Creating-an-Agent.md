@@ -68,7 +68,7 @@ Before compiling and running this code, you'll need to add some project settings
 **Additional Library Directories** should include paths to:
 1. PAR/libs
 1. $(PYTHON_ROOT)/libs
-1. ${SQLITE_ROOT}/libs/debug (or the Release directory, as appropriate)
+1. $(SQLITE_ROOT)/libs/debug (or the Release directory, as appropriate)
 
 
 **Additional Dependencies** (under Linker) should include:
