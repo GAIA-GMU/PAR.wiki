@@ -77,7 +77,7 @@ Before compiling and running this code, you'll need to add some project settings
 1. agentProcd.lib
 1. lwnetd.lib
 1. sqlite3.lib
-1. python27_d.lib
+1. python39_d.lib
 1. Winmm.lib
 
 Or the release versions, as appropriate
