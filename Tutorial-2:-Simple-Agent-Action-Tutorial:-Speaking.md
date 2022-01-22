@@ -97,8 +97,8 @@ Finally, we can add some functionality to the code. In order to connect actions 
 
 ```c++
 int doSpeak(iPAR *ipar){
-	std::string  subject = ipar->getAgent()->getObjectName();
-	printf("Hello World.  My name is %s",subject.c_str());
+	std::string subject = ipar->getAgent()->getObjectName();
+	std::cout << "Hello, my name is " << subject << "." << std::endl;
 return 1;
 }
 ```
@@ -111,7 +111,7 @@ Now that we have function to perform our action, we need to set up the actionTab
 void setUpActionTable(){
 	if (actionary == NULL) {
 		actionary=new Actionary();
-		actionary->init();
+		actionary->init("");
 	}
 	initprop();
 	actionTable.addFunctions("Speak",&doSpeak);
