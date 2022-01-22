@@ -10,17 +10,19 @@ Create a new program. Since this is a basic example, a main.cpp is created. At t
 
 ```C++
 #include "agentproc.h"
+#include "actionary.h"
+#include <fstream>
 ```
 
-This is the include files needed to get a basic agent up and running. agentproc.h holds the AgentProc class that builds the agent and itself includes all of the other files needed. 
-
+This is the include files needed to get a basic agent up and running. agentproc.h holds the AgentProc class that builds the agent. actionary.h contains the Actionary class, which is the back knowledge base for the agents, and contains pointers to the entire world representation.
 Next, we create some global variables to control the agent and Actionary.
 ```C++
-extern Actionary *actionary; // global pointer to the Actionary 
-AgentProc* agent;  // global pointer to an agent
-parTime *partime;  // global pointer to PAR time class (So we can manipulate time)
-char* actionLocation=strdup("PATH TO FOLDER");  // Path to PAR folder
-int PAR::dbg = 1; /*< Used to see all the debug information in the code. Set to 0 to disable */
+extern Actionary *actionary;  // global pointer to the actionary (found in agentproc.cpp)
+AgentProc* agent; // global pointer to an agent
+parTime *partime;	// global pointer to PAR time class (So we can manipulate time)
+char* actionLocation=strdup("../../../../actions/"); // Relative path to par (or action) folder
+char* actionary_path = strdup("");//Relative path to the par database file
+int PAR::dbg = 1; /*< Used to see all the debug information in the code */
 FILE* PAR::file_name = stdout; /*! <The output stream of all debug information */
 ```
 
@@ -37,17 +39,20 @@ Next we move onto the main function. Within this function, we'll set the environ
 
 ```C++
 int main(void){
-	partime = new parTime();  // setup the timing info for the simulation
-	partime->setTimeOffset(8,30,30);  // hrs., min., sec. from midnight
-	partime->setTimeRate(1);	  // how fast should time change
-	
-//Creates an actionary
-	actionary=new Actionary();
-	actionary->init();
-	
-	agent=new AgentProc("Agent_0");
-	agent->setCapability("ROOT");
+	partime = new parTime();			// setup the timing info for the simulation
+	partime->setTimeOffset(8,30,30);	// hours, minutes, seconds from midnight (e.g. 8:30:30am)
+	partime->setTimeRate(1);			// how fast should time change
 
+	// Creates an actionary
+	actionary = new Actionary();
+	actionary->init();
+
+	//creates a new agent process
+	agent = new AgentProc("Agent_0");
+	agent->setCapability("HumanAction");
+
+	delete actionary;
+	actionary = NULL;
 	system("PAUSE"); // just holds the output window
 }
 ```
@@ -60,13 +65,11 @@ Before compiling and running this code, you'll need to add some project settings
 1. PAR/database
 1. PAR/agentProc
 1. PAR/lwnets
-1. ${CONNECTOR_ROOT}/include
-1. ${PYTHON_ROOT}/include
-1. ${MYSQL_ROOT}/include
 
 **Additional Library Directories** should include paths to:
 1. PAR/libs
-1. ${CONNECTOR_ROOT}/debug (or the Release directory, as appropriate)
+1. $(PYTHON_ROOT)/libs
+1. ${SQLITE_ROOT}/libs/debug (or the Release directory, as appropriate)
 
 
 **Additional Dependencies** (under Linker) should include:
@@ -74,9 +77,9 @@ Before compiling and running this code, you'll need to add some project settings
 1. databased.lib
 1. agentProcd.lib
 1. lwnetd.lib
-1. mysqlcppconn.lib
+1. sqlite3.lib
 1. python27_d.lib
-1. winmm.lib
+1. Winmm.lib
 
 Or the release versions, as appropriate
 
