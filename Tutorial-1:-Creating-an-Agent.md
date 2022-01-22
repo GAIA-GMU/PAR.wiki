@@ -21,7 +21,6 @@ extern Actionary *actionary;  // global pointer to the actionary (found in agent
 AgentProc* agent; // global pointer to an agent
 parTime *partime;	// global pointer to PAR time class (So we can manipulate time)
 char* actionLocation=strdup("../../../../actions/"); // Relative path to par (or action) folder
-char* actionary_path = strdup("");//Relative path to the par database file
 int PAR::dbg = 1; /*< Used to see all the debug information in the code */
 FILE* PAR::file_name = stdout; /*! <The output stream of all debug information */
 ```
@@ -44,7 +43,7 @@ int main(void){
 	partime->setTimeRate(1);			// how fast should time change
 
 	// Creates an actionary
-	actionary = new Actionary();
+	actionary = new Actionary("");
 	actionary->init();
 
 	//creates a new agent process
@@ -57,7 +56,7 @@ int main(void){
 }
 ```
 
-First, we create and set the partime variable to 8:30 am, and have it run at a constant rate of one per time step. Next, we create an Actionary. Finally, an agent is created with the name Agent_0. This agent is given the base capability 'ROOT'. It is important to give agents capabilities; otherwise the system won't know what the agent can and cannot do. By giving the highest level capability to the agent, it can perform all actions that are children of 'ROOT' (see the action tree diagram in the general documentation).
+First, we create and set the partime variable to 8:30 am, and have it run at a constant rate of one per time step. Next, we create an Actionary. This is a two-step process. First, we create a new Actionary variable, providing it the location to the sqlite par database. Next, we initialize the world based on that database. Finally, an agent is created with the name Agent_0. This agent is given the base capability 'ROOT'. It is important to give agents capabilities; otherwise the system won't know what the agent can and cannot do. By giving the highest level capability to the agent, it can perform all actions that are children of 'ROOT' (see the action tree diagram in the general documentation).
 
 Before compiling and running this code, you'll need to add some project settings:
 
